@@ -220,6 +220,7 @@ const changelog=read("CHANGELOG.md");
 assert(changelog.includes("V74R25")&&changelog.includes("Offline-Cache **r25**"),"V74R25 changelog entry missing");
 assert(changelog.includes("V74R26")&&changelog.includes("Offline-Cache **r26**"),"V74R26 changelog entry missing");
 assert(changelog.includes("V74R27")&&changelog.includes("Offline-Cache **r27**"),"V74R27 changelog entry missing");
+assert(changelog.includes("V74R28")&&changelog.includes("Offline-Cache **r28**"),"V74R28 changelog entry missing");
 
 const appStateSource=read("assets/js/app-state.js");
 const launcherSource=read("assets/js/launcher.js");
@@ -302,8 +303,10 @@ const bowlingSource=read("assets/js/bowling.js");
 assert(bowlingSource.includes('PREFIX="imposterGames.v74.game.bowling."')&&!bowlingSource.includes("imposterGames.prototype."),"production Bowling storage namespace mismatch");
 assert(read("experiments/prototype/assets/js/bowling.js")===bowlingSource.replace('PREFIX="imposterGames.v74.game.bowling."','PREFIX="imposterGames.prototype.game.bowling."'),"prototype Bowling logic drifted from production beyond storage namespace");
 assert(sw.includes('versioned("/assets/js/bowling.js")')&&sw.includes('"/games/bowling/"'),"service worker must cache the Bowling counter");
-assert(sw.includes('versioned("/assets/img/bowling/duo.jpg")')&&fs.existsSync(path.join(root,"assets/img/bowling/duo.jpg")),"Bowling double-strike photo missing or not cached");
-assert(read("experiments/prototype/assets/img/bowling/duo.jpg")===read("assets/img/bowling/duo.jpg"),"prototype Bowling photo drifted");
+for(const head of ["head-1.webp","head-2.webp"]){
+  assert(sw.includes('versioned("/assets/img/bowling/'+head+'")')&&fs.existsSync(path.join(root,"assets/img/bowling",head)),"Bowling double-strike head missing or not cached: "+head);
+  assert(read("experiments/prototype/assets/img/bowling/"+head)===read("assets/img/bowling/"+head),"prototype Bowling head drifted: "+head);
+}
 assert(bowlingSource.includes("duoCelebration(streak,p.name)")&&read("games/bowling/index.html").includes('id="duoFx"'),"Bowling double-strike celebration missing");
 assert(read("index.html").includes('data-game-card="bowling" href="games/bowling/"'),"launcher Bowling card missing");
 {
@@ -358,7 +361,7 @@ for(const obsoletePrototypeFile of [
 ]){
   assert(!fs.existsSync(path.join(root,obsoletePrototypeFile)),"obsolete prototype makeover asset still present: "+obsoletePrototypeFile);
 }
-assert(prototypeSwSource.includes('CACHE_REVISION="r27-baseline"'),"prototype baseline cache revision missing");
+assert(prototypeSwSource.includes('CACHE_REVISION="r28-baseline"'),"prototype baseline cache revision missing");
 assert(!prototypeSwSource.includes("party-makeover")&&!prototypeSwSource.includes("party-launcher-p3"),"prototype service worker still caches discarded makeover assets");
 const prototypeManifest=JSON.parse(read("experiments/prototype/manifest.webmanifest"));
 assert(prototypeManifest.start_url==="/experiments/prototype/"&&prototypeManifest.scope==="/experiments/prototype/","prototype manifest lost isolated scope");
@@ -398,7 +401,7 @@ assert(whoCss.includes(".whoViewerScreen .whoBottomButton{margin-top:auto}"),"R1
 assert(!html["index.html"].includes("--profile-progress:0deg"),"R15 launcher avatar must not carry inline progress paint");
 assert(!launcherSource.includes('byId("headerAvatar").style.setProperty("--profile-progress"'),"R15 launcher must not repaint the header avatar with XP progress");
 assert(!launcherCss.includes("conic-gradient(var(--accent) var(--profile-progress")&&launcherCss.includes("background:#37383d;")&&launcherCss.includes("margin-bottom:10px"),"R15 launcher avatar/hero spacing fix missing");
-assert(sw.includes('const CACHE_REVISION="r27"'),"V74 cache revision mismatch");
+assert(sw.includes('const CACHE_REVISION="r28"'),"V74 cache revision mismatch");
 assert(sw.includes('versioned("/assets/js/launcher-dev.js")'),"service worker launcher DEV cache missing");
 assert(appStateSource.includes("var BACKUP_VERSION=3"),"backup format v3 missing");
 assert(appStateSource.includes('INTEGRITY_DB_NAME="imposterGames.progressIntegrity.v1"'),"R17 progress-integrity IndexedDB namespace missing");

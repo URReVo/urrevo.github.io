@@ -386,7 +386,7 @@ function duoCelebration(streak,name){
   fx.setAttribute("aria-hidden","false");
   tone(523,.09);tone(659,.09,.09);tone(784,.09,.18);tone(1047,.12,.27);tone(1319,.28,.38);
   pulse([20,40,20,40,60]);
-  clearTimeout(duoTimer);duoTimer=setTimeout(hideDuo,2600);
+  clearTimeout(duoTimer);duoTimer=setTimeout(hideDuo,2700);
 }
 function hideDuo(){
   var fx=byId("duoFx");if(!fx)return;

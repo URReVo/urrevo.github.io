@@ -60,6 +60,8 @@
 - Produktionsstand auf **V74R26** / Offline-Cache **r26** angehoben.
 - V74R27: Ab zwei Strikes in Folge (Double, Turkey, …) erscheint im Bowling-Zähler eine Vollbild-Feier mit dem Duo-Foto der Entwickler nebeneinander – Lichtstrahlen, rotierender Glow-Rahmen, Konfetti, Wackeln, Fanfare und Vibration. Antippen schließt sie sofort; bei reduzierter Bewegung läuft eine ruhige Variante.
 - Produktionsstand auf **V74R27** / Offline-Cache **r27** angehoben.
+- V74R28: Statt des Duo-Fotos fliegen bei der Double-Strike-Feier jetzt beide Köpfe einzeln als freigestellte Ausschnitte durchs Bild – Kopf 1 von unten links nach oben rechts, Kopf 2 kurz danach spiegelverkehrt, jeweils mit Drehung, Glow und Zoom in der Mitte. Das alte Foto entfällt.
+- Produktionsstand auf **V74R28** / Offline-Cache **r28** angehoben.
 
 
 ## V73

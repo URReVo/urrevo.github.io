@@ -1,7 +1,7 @@
 "use strict";
 
 const RELEASE="74";
-const CACHE_REVISION="r27";
+const CACHE_REVISION="r28";
 const CACHE_PREFIX="imposter-games-";
 const CACHE_NAME=CACHE_PREFIX+"v"+RELEASE+"-"+CACHE_REVISION;
 const versioned=path=>path+"?v="+RELEASE;
@@ -25,7 +25,8 @@ const CORE_URLS=[
   versioned("/assets/css/personal-impostor.css"),
   versioned("/assets/js/bowling.js"),
   versioned("/assets/css/bowling.css"),
-  versioned("/assets/img/bowling/duo.jpg"),
+  versioned("/assets/img/bowling/head-1.webp"),
+  versioned("/assets/img/bowling/head-2.webp"),
   "/data/games.json",
   "/data/circa-questions.json",
   "/data/classic-words.json",

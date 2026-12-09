@@ -1,7 +1,7 @@
 "use strict";
 
 const RELEASE="74";
-const CACHE_REVISION="r27-baseline";
+const CACHE_REVISION="r28-baseline";
 const BASE="/experiments/prototype";
 const CACHE_PREFIX="imposter-games-prototype-";
 const CACHE_NAME=CACHE_PREFIX+"v"+RELEASE+"-"+CACHE_REVISION;
@@ -16,7 +16,7 @@ const CORE_URLS=[
   versioned("/assets/js/who-am-i.js"),versioned("/assets/css/who-am-i.css"),
   versioned("/assets/js/charades.js"),versioned("/assets/css/charades.css"),
   versioned("/assets/js/personal-impostor.js"),versioned("/assets/css/personal-impostor.css"),
-  versioned("/assets/js/bowling.js"),versioned("/assets/css/bowling.css"),versioned("/assets/img/bowling/duo.jpg"),
+  versioned("/assets/js/bowling.js"),versioned("/assets/css/bowling.css"),versioned("/assets/img/bowling/head-1.webp"),versioned("/assets/img/bowling/head-2.webp"),
   BASE+"/data/games.json",BASE+"/data/circa-questions.json",BASE+"/data/classic-words.json",
   BASE+"/data/who-am-i.json",BASE+"/data/charades.json",BASE+"/data/personal-impostor.json",
   BASE+"/games/circa-imposter/",BASE+"/games/classic-imposter/",BASE+"/games/who-am-i/",
