@@ -1,6 +1,6 @@
 # Imposter Games · Prototype Baseline
 
-Der Prototyp ist wieder ein **sauberer Spiegel des aktuellen Produktivstands V74R26**.
+Der Prototyp ist wieder ein **sauberer Spiegel des aktuellen Produktivstands V74R27**.
 
 URL: `/experiments/prototype/`
 

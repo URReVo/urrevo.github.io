@@ -58,6 +58,8 @@
 - Der Bowling-Zähler ist bewusst nicht an Profile, Sessions, Statistik, Achievements oder XP gekoppelt. Spielerliste und laufende Partie werden lokal unter `imposterGames.v74.game.bowling.*` gespeichert und überstehen Neuladen und App-Wechsel.
 - Release-Validierung um Bowling-Wertungstests (300er-Spiel, Spare-Spiel, Referenzpartie, 10. Frame, Bonus-Vorläufigkeit) und Prototyp-Spiegelprüfung erweitert.
 - Produktionsstand auf **V74R26** / Offline-Cache **r26** angehoben.
+- V74R27: Ab zwei Strikes in Folge (Double, Turkey, …) erscheint im Bowling-Zähler eine Vollbild-Feier mit dem Duo-Foto der Entwickler nebeneinander – Lichtstrahlen, rotierender Glow-Rahmen, Konfetti, Wackeln, Fanfare und Vibration. Antippen schließt sie sofort; bei reduzierter Bewegung läuft eine ruhige Variante.
+- Produktionsstand auf **V74R27** / Offline-Cache **r27** angehoben.
 
 
 ## V73

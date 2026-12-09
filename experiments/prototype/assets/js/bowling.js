@@ -340,8 +340,8 @@ function roll(input){
   saveGame();
   if(freshRack&&pins===10){
     var streak=strikeStreak(p.rolls);
-    flash(streak>=3?"TURKEY! 🦃":streak===2?"DOUBLE!":"STRIKE!","strike");
-    tone(660,.08);tone(880,.08,.08);tone(1175,.16,.16);pulse([12,40,18]);
+    if(streak>=2){duoCelebration(streak,p.name);}
+    else{flash("STRIKE!","strike");tone(660,.08);tone(880,.08,.08);tone(1175,.16,.16);pulse([12,40,18]);}
   }else if(!freshRack&&pins===standing&&pins>0){
     flash("SPARE!","spare");tone(587,.08);tone(880,.14,.08);pulse(14);
   }else if(pins===0){
@@ -358,6 +358,39 @@ function undo(){
   game.players[i].rolls.pop();
   saveGame();tone(330,.06);pulse(5);
   show("play");renderPlay(true);
+}
+
+/* --- double-strike celebration with the duo photo --- */
+
+var duoTimer=null;
+function duoCelebration(streak,name){
+  var fx=byId("duoFx");if(!fx)return;
+  byId("duoTitle").textContent=streak===2?"DOUBLE!":streak===3?"TURKEY! 🦃":streak+"-BAGGER!";
+  byId("duoSub").textContent=name+" · "+streak+" Strikes in Folge";
+  var sparks=byId("duoSparks");sparks.innerHTML="";
+  var colors=["#ff7a59","#ffd166","#9fd8ff","#ff5fa2","#ffffff","#7cf2b5"];
+  var reduced=prefs().animations===false||(root.matchMedia&&root.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  if(!reduced){
+    for(var i=0;i<46;i++){
+      var sp=document.createElement("i"),a=Math.random()*Math.PI*2,d=140+Math.random()*260;
+      sp.style.setProperty("--x",(Math.cos(a)*d).toFixed(0)+"px");
+      sp.style.setProperty("--y",(Math.sin(a)*d).toFixed(0)+"px");
+      sp.style.setProperty("--r",(Math.random()*720-360).toFixed(0)+"deg");
+      sp.style.setProperty("--d",(Math.random()*.25).toFixed(2)+"s");
+      sp.style.background=colors[i%colors.length];
+      if(i%3===0)sp.className="round";
+      sparks.appendChild(sp);
+    }
+  }
+  fx.classList.remove("show");void fx.offsetWidth;fx.classList.add("show");
+  fx.setAttribute("aria-hidden","false");
+  tone(523,.09);tone(659,.09,.09);tone(784,.09,.18);tone(1047,.12,.27);tone(1319,.28,.38);
+  pulse([20,40,20,40,60]);
+  clearTimeout(duoTimer);duoTimer=setTimeout(hideDuo,2600);
+}
+function hideDuo(){
+  var fx=byId("duoFx");if(!fx)return;
+  clearTimeout(duoTimer);fx.classList.remove("show");fx.setAttribute("aria-hidden","true");
 }
 
 /* --- final --- */
@@ -407,6 +440,7 @@ function init(){
     if(b&&!b.disabled)roll(b.dataset.pins);
   });
   byId("undo").addEventListener("click",undo);
+  byId("duoFx").addEventListener("click",hideDuo);
   byId("finalUndo").addEventListener("click",undo);
   byId("leaveGame").addEventListener("click",function(){renderPlayers();renderResume();show("setup");});
   byId("again").addEventListener("click",function(){
