@@ -1,0 +1,85 @@
+/* Bowling · V74R26 score counter */
+:root{--bowling-accent:#ff7a59;--bowling-soft:rgba(255,122,89,.14)}
+
+.bowlingSetupHero{padding-top:14px}
+.bowlingLogo{width:82px;height:82px;margin:0 auto 14px;border-radius:25px;display:grid;place-items:center;font-size:39px;border:1px solid rgba(255,255,255,.08);background:radial-gradient(circle at 68% 24%,rgba(255,122,89,.24),transparent 42%),linear-gradient(145deg,#40322e,#2a2524);box-shadow:0 18px 45px rgba(0,0,0,.22)}
+.bowlingResume{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:6px 0 4px;padding:12px 12px 12px 14px;border-radius:17px;border:1px solid rgba(255,122,89,.32);background:var(--bowling-soft)}
+.bowlingResume div{display:flex;flex-direction:column;min-width:0}
+.bowlingResume strong{font-size:13px}
+.bowlingResume span{margin-top:3px;color:#c9aaa1;font-size:10px;font-weight:750}
+.bowlingResume button{min-height:40px;padding:8px 14px;background:var(--bowling-accent);color:#2a130c;font-size:12px}
+.bowlingInfoCard{display:grid;grid-template-columns:48px 1fr;gap:11px;align-items:center;margin:14px 0 12px;padding:12px;border:1px solid rgba(255,255,255,.07);border-radius:17px;background:#242529}
+.bowlingInfoIcon{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;background:#3d3230;color:#ffb39f;font-size:22px;font-weight:950}
+.bowlingInfoCard div:last-child{display:flex;flex-direction:column}
+.bowlingInfoCard strong{font-size:12px}
+.bowlingInfoCard span{margin-top:4px;color:#85888d;font-size:9px;line-height:1.45}
+
+/* play screen */
+.bowlingPlayScreen,.bowlingFinalScreen{position:relative;display:flex!important;flex-direction:column;min-height:0}
+.bowlingPlayScreen.hidden,.bowlingFinalScreen.hidden{display:none!important}
+.bowlingTurnBar{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px}
+.bowlingTurnWho{display:flex;align-items:center;gap:10px;min-width:0}
+.bowlingTurnWho div{display:flex;flex-direction:column;min-width:0}
+.bowlingTurnWho strong{font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bowlingTurnWho small{margin-top:2px;color:#ffb39f;font-size:10px;font-weight:850}
+.bowlAvatar{flex:0 0 auto;width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:#34353a;font-size:19px}
+
+.bowlingBoard{flex:1 1 auto;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:8px;padding:1px 1px 6px;-webkit-overflow-scrolling:touch}
+.bowlCard{flex:0 0 auto;padding:9px 9px 10px;border-radius:17px;background:#242529;border:1px solid rgba(255,255,255,.06);transition:border-color .2s ease,background .2s ease}
+.bowlCard.active{border-color:rgba(255,122,89,.55);background:linear-gradient(150deg,#33292a,#252427);box-shadow:0 10px 28px rgba(0,0,0,.2)}
+.bowlCard.done{opacity:.82}
+.bowlCardHead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:7px}
+.bowlWho{display:flex;align-items:center;gap:8px;min-width:0}
+.bowlWho .bowlAvatar{width:28px;height:28px;border-radius:9px;font-size:15px}
+.bowlWho strong{font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bowlScore{display:flex;align-items:baseline;gap:6px;flex:0 0 auto}
+.bowlScore strong{font-size:22px;font-weight:950;font-variant-numeric:tabular-nums}
+.bowlCard.active .bowlScore strong{color:#ffc2b2}
+.bowlScore small{color:#7c7f85;font-size:9px;font-weight:800}
+
+.bowlFrames{display:grid;grid-template-columns:repeat(9,minmax(0,1fr)) minmax(0,1.45fr);gap:3px}
+.bowlFrame{min-width:0;border-radius:8px;background:#1c1d20;border:1px solid rgba(255,255,255,.05);display:flex;flex-direction:column;overflow:hidden}
+.bowlFrame.current{border-color:var(--bowling-accent);box-shadow:0 0 0 1px rgba(255,122,89,.3) inset}
+.bowlFrameNo{padding-top:2px;text-align:center;color:#5f6268;font-size:7px;font-weight:900}
+.bowlFrame.current .bowlFrameNo{color:var(--bowling-accent)}
+.bowlMarks{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid rgba(255,255,255,.05)}
+.bowlFrame.tenth .bowlMarks{grid-template-columns:1fr 1fr 1fr}
+.bowlMarks span{min-height:15px;display:grid;place-items:center;font-size:10px;font-weight:900;line-height:1;color:#d6d7da}
+.bowlMarks span+span{border-left:1px solid rgba(255,255,255,.05)}
+.bowlMarks span.strike{color:#ffb39f;background:rgba(255,122,89,.16)}
+.bowlMarks span.spare{color:#9fd8ff;background:rgba(95,143,255,.14)}
+.bowlCum{min-height:19px;display:grid;place-items:center;font-size:11px;font-weight:950;font-variant-numeric:tabular-nums;color:#f2f2f4}
+.bowlCum.pending{color:#6f7279;font-style:italic}
+
+/* keypad */
+.bowlingKeypad{flex:0 0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:8px}
+.bowlingKeypad button{min-height:50px;padding:6px 4px;border-radius:15px;background:#34353a;color:#f4f4f6;border:1px solid rgba(255,255,255,.07);font-size:20px;font-weight:900;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.bowlingKeypad button small{margin-top:3px;font-size:8px;font-weight:850;opacity:.75}
+.bowlingKeypad button:disabled{opacity:.22}
+.bowlingKeypad .gutterKey{color:#c9cbd0}
+.bowlingKeypad .spareKey{background:rgba(95,143,255,.18);border-color:rgba(95,143,255,.35);color:#cfe0ff}
+.bowlingKeypad .strikeKey{background:var(--bowling-accent);border-color:transparent;color:#2a130c}
+.bowlingKeypad .undoKey{grid-column:1/-1;min-height:40px;font-size:12px;font-weight:850;background:#2a2b30;color:#b9bbc0}
+@media(max-height:700px){.bowlingKeypad button{min-height:42px;font-size:18px}.bowlingKeypad .undoKey{min-height:34px}}
+
+.bowlFlash{position:absolute;left:50%;top:38%;z-index:30;transform:translate(-50%,-50%) scale(.6);opacity:0;pointer-events:none;padding:14px 22px;border-radius:20px;font-size:34px;font-weight:950;letter-spacing:-.5px;white-space:nowrap;background:rgba(28,29,32,.92);border:1px solid rgba(255,255,255,.1);box-shadow:0 22px 55px rgba(0,0,0,.35);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.bowlFlash.show{animation:bowlFlash 1.1s cubic-bezier(.2,.8,.2,1) forwards}
+.bowlFlash.strike{color:#ffb39f;border-color:rgba(255,122,89,.5)}
+.bowlFlash.spare{color:#bcd3ff;border-color:rgba(95,143,255,.5)}
+.bowlFlash.gutter{color:#a4a6ab;font-size:24px}
+@keyframes bowlFlash{0%{opacity:0;transform:translate(-50%,-50%) scale(.6)}18%{opacity:1;transform:translate(-50%,-50%) scale(1.06)}30%{transform:translate(-50%,-50%) scale(1)}78%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(.96)}}
+@media(prefers-reduced-motion:reduce){.bowlFlash.show{animation:none;opacity:1;transform:translate(-50%,-50%)}}
+
+/* final */
+.bowlingFinalHeader{flex:0 0 auto;text-align:center;margin:4px 0 10px}
+.bowlingFinalHeader h2{margin:4px 0 0;font-size:26px}
+.bowlingRanking{flex:0 0 auto;display:grid;gap:6px;margin-bottom:10px}
+.bowlRankRow{display:grid;grid-template-columns:34px 1fr auto;gap:8px;align-items:center;min-height:50px;padding:8px 12px;border-radius:15px;background:#242529;border:1px solid rgba(255,255,255,.06)}
+.bowlRankRow.winner{border-color:rgba(255,122,89,.5);background:var(--bowling-soft)}
+.bowlRankPos{font-size:20px;text-align:center;font-weight:900}
+.bowlRankWho{display:flex;flex-direction:column;min-width:0}
+.bowlRankWho strong{font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bowlRankWho small{margin-top:2px;color:#7c7f85;font-size:9px;font-weight:800}
+.bowlRankScore{font-size:24px;font-weight:950;font-variant-numeric:tabular-nums}
+.finalBoard{flex:1 1 auto}
+.bowlingFinalActions{flex:0 0 auto;margin-top:8px}

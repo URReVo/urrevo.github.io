@@ -54,6 +54,10 @@
 - Aktive Sessions werden nach **60 Minuten ohne Spielaktivität** automatisch abgeschlossen. Beim Wechsel zurück in die App, beim nächsten Spielstart und zusätzlich während längerer Vordergrund-Inaktivität wird geprüft. Leere vergessene Sessions werden verworfen; Sessions mit Runden enden am letzten echten Aktivitätszeitpunkt, damit stundenlang offen gelassene Sessions keine künstlich lange Session-Dauer und damit kein Marathon-Achievement erzeugen.
 - Ein alter Reminder kann nach dieser Grenze keine abgelaufene Session wieder öffnen; stattdessen bleibt der Spieler im Launcher und bekommt einen kurzen normalen Hinweis.
 - Produktionsstand auf **V74R25** / Offline-Cache **r25** angehoben.
+- V74R26 ergänzt den **Bowling-Zähler** als eigenständiges sechstes Modul: 1–8 Spieler, je Spieler eine Scorecard mit 10 Frames, Eingabe per Zahlentasten 0–9 plus Strike- und Spare-Taste. Jeder Wurf erscheint sofort als Markierung (X, /, -), die laufende Summe steht unter jedem Frame; Frames mit noch offenem Strike-/Spare-Bonus werden als vorläufig markiert. Dazu kommen der maximal noch erreichbare Score, Strike-/Double-/Turkey-/Spare-Hinweise, Rücknahme des letzten Wurfs, korrekter 10. Frame mit Extrawürfen sowie eine Endwertung mit Rangliste.
+- Der Bowling-Zähler ist bewusst nicht an Profile, Sessions, Statistik, Achievements oder XP gekoppelt. Spielerliste und laufende Partie werden lokal unter `imposterGames.v74.game.bowling.*` gespeichert und überstehen Neuladen und App-Wechsel.
+- Release-Validierung um Bowling-Wertungstests (300er-Spiel, Spare-Spiel, Referenzpartie, 10. Frame, Bonus-Vorläufigkeit) und Prototyp-Spiegelprüfung erweitert.
+- Produktionsstand auf **V74R26** / Offline-Cache **r26** angehoben.
 
 
 ## V73

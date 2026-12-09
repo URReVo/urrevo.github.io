@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Bowling">
+<meta name="theme-color" content="#292929">
+<style>.hidden{display:none!important}body.booting #app{visibility:hidden}</style>
+<link rel="apple-touch-icon" sizes="180x180" href="../../circa_impostor_detective_icon_180.png">
+<link rel="icon" type="image/png" sizes="180x180" href="../../circa_impostor_detective_icon_180.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="stylesheet" href="../../assets/css/game.css?v=74">
+<link rel="stylesheet" href="../../assets/css/app-ui.css?v=74">
+<link rel="stylesheet" href="../../assets/css/bowling.css?v=74">
+<title>Bowling · V74</title>
+</head>
+<body data-game="bowling" class="booting" aria-busy="true">
+<div class="app" id="app">
+
+  <section id="setup">
+    <div class="gameHubNav"><a class="gameHubBack" href="../../"><span>‹</span> Spiele</a></div>
+    <div class="hero center bowlingSetupHero">
+      <div class="bowlingLogo" aria-hidden="true">🎳</div>
+      <h1>Bowling</h1>
+      <p class="sub">Der Punktezähler für eure Bowlingrunde. Strikes, Spares und Bonuspunkte rechnet die App automatisch.</p>
+    </div>
+
+    <div id="resumeBox" class="bowlingResume hidden">
+      <div><strong>Laufende Partie</strong><span id="resumeText">–</span></div>
+      <button id="resume" type="button">Fortsetzen</button>
+    </div>
+
+    <div class="row between playerControlsRow">
+      <label style="margin:0">Spieler</label>
+      <div class="controls">
+        <button id="minus" type="button" class="secondary" aria-label="Spieler entfernen">−</button>
+        <button id="plus" type="button" class="secondary" aria-label="Spieler hinzufügen">+</button>
+      </div>
+    </div>
+    <div id="names"></div>
+    <button id="start" type="button" class="full">Neue Partie starten</button>
+    <div id="error" class="notice" aria-live="polite"></div>
+    <div class="bowlingInfoCard">
+      <div class="bowlingInfoIcon">X</div>
+      <div><strong>So wird gezählt</strong><span>10 Frames pro Spieler. Strike = 10 + die nächsten zwei Würfe, Spare = 10 + der nächste Wurf. Im 10. Frame gibt es nach Strike oder Spare Extrawürfe.</span></div>
+    </div>
+    <div class="savedHint">Spieler und laufende Partie bleiben auf diesem Gerät gespeichert</div>
+  </section>
+
+  <section id="play" class="hidden gameScreen bowlingPlayScreen">
+    <div class="bowlingTurnBar">
+      <div class="bowlingTurnWho">
+        <span id="turnAvatar" class="bowlAvatar">🎳</span>
+        <div><strong id="turnName">Spieler</strong><small id="turnInfo">Frame 1 · Wurf 1</small></div>
+      </div>
+      <button id="leaveGame" type="button" class="iconButton" aria-label="Zur Spielerauswahl" title="Zur Spielerauswahl">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div id="board" class="bowlingBoard" aria-live="polite"></div>
+    <div id="keypad" class="bowlingKeypad" role="group" aria-label="Umgeworfene Pins eingeben">
+      <button type="button" data-pins="1">1</button>
+      <button type="button" data-pins="2">2</button>
+      <button type="button" data-pins="3">3</button>
+      <button type="button" data-pins="4">4</button>
+      <button type="button" data-pins="5">5</button>
+      <button type="button" data-pins="6">6</button>
+      <button type="button" data-pins="7">7</button>
+      <button type="button" data-pins="8">8</button>
+      <button type="button" data-pins="9">9</button>
+      <button type="button" data-pins="0" class="gutterKey" aria-label="0 Pins">0</button>
+      <button type="button" data-pins="/" class="spareKey" aria-label="Spare">/<small>Spare</small></button>
+      <button type="button" data-pins="X" class="strikeKey" aria-label="Strike, 10 Pins">X<small>10 · Strike</small></button>
+      <button id="undo" type="button" class="secondary undoKey">↶ Letzten Wurf zurücknehmen</button>
+    </div>
+    <div id="flash" class="bowlFlash" aria-live="assertive"></div>
+  </section>
+
+  <section id="final" class="hidden gameScreen bowlingFinalScreen">
+    <div class="bowlingFinalHeader"><div class="sectionEyebrow">PARTIE BEENDET</div><h2 id="finalTitle">Ergebnis</h2></div>
+    <div id="ranking" class="bowlingRanking"></div>
+    <div id="finalBoard" class="bowlingBoard finalBoard"></div>
+    <div class="bowlingFinalActions">
+      <button id="again" type="button" class="full">Noch eine Partie</button>
+      <div class="grid2">
+        <button id="changePlayers" type="button" class="secondary">Spieler ändern</button>
+        <button id="finalUndo" type="button" class="secondary">Wurf zurück</button>
+      </div>
+    </div>
+  </section>
+</div>
+<script src="../../assets/js/app-state.js?v=74"></script>
+<script src="../../assets/js/pwa.js?v=74"></script>
+<script src="../../assets/js/bowling.js?v=74"></script>
+</body>
+</html>

@@ -1,7 +1,7 @@
 "use strict";
 
 const RELEASE="74";
-const CACHE_REVISION="r25";
+const CACHE_REVISION="r26";
 const CACHE_PREFIX="imposter-games-";
 const CACHE_NAME=CACHE_PREFIX+"v"+RELEASE+"-"+CACHE_REVISION;
 const versioned=path=>path+"?v="+RELEASE;
@@ -23,6 +23,8 @@ const CORE_URLS=[
   versioned("/assets/css/charades.css"),
   versioned("/assets/js/personal-impostor.js"),
   versioned("/assets/css/personal-impostor.css"),
+  versioned("/assets/js/bowling.js"),
+  versioned("/assets/css/bowling.css"),
   "/data/games.json",
   "/data/circa-questions.json",
   "/data/classic-words.json",
@@ -34,6 +36,7 @@ const CORE_URLS=[
   "/games/who-am-i/",
   "/games/charades/",
   "/games/personal-impostor/",
+  "/games/bowling/",
   "/circa_impostor_detective_icon_180.png",
   "/circa_impostor_detective_icon_512.png"
 ];
@@ -50,7 +53,9 @@ const NAV_FALLBACKS={
   ["/games/charades/"]:"/games/charades/",
   ["/games/charades/index.html"]:"/games/charades/",
   ["/games/personal-impostor/"]:"/games/personal-impostor/",
-  ["/games/personal-impostor/index.html"]:"/games/personal-impostor/"
+  ["/games/personal-impostor/index.html"]:"/games/personal-impostor/",
+  ["/games/bowling/"]:"/games/bowling/",
+  ["/games/bowling/index.html"]:"/games/bowling/"
 };
 
 const DATA_PATHS=new Set([

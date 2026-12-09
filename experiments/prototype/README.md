@@ -1,6 +1,6 @@
 # Imposter Games · Prototype Baseline
 
-Der Prototyp ist wieder ein **sauberer Spiegel des aktuellen Produktivstands V74R22**.
+Der Prototyp ist wieder ein **sauberer Spiegel des aktuellen Produktivstands V74R26**.
 
 URL: `/experiments/prototype/`
 
@@ -11,7 +11,7 @@ Dieser Bereich enthält aktuell **kein alternatives Makeover** und keinen P2-/P3
 Die sichtbare Oberfläche entspricht Produktion:
 
 - gleicher Launcher
-- gleiche fünf Spiele
+- gleiche fünf Spiele plus Bowling-Zähler
 - gleiche CSS-Dateien
 - gleiche Spiel-HTMLs
 - gleiche Datenbestände

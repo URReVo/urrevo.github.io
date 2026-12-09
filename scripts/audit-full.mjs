@@ -128,7 +128,8 @@ note("Personal question identity/contracts checked");
 
 const games=json["data/games.json"];
 assert(games.platformVersion==="74",`games.json platformVersion mismatch: ${games.platformVersion}`);
-assert(Array.isArray(games.games)&&games.games.length===5,"games.json must contain five games");
+assert(Array.isArray(games.games)&&games.games.length===6,"games.json must contain five games plus the Bowling counter");
+assert(games.games.some(x=>x.id==="bowling"&&x.path==="games/bowling/"),"games.json Bowling entry missing");
 const personalGame=games.games.find(x=>x.id==="personal-impostor");
 assert(personalGame&&!/ganz andere frage/i.test(personalGame.description||""),"Personal launcher description still says 'ganz andere Frage' instead of comparable");
 const prototypeGames=json["experiments/prototype/data/games.json"];
@@ -136,7 +137,7 @@ const prototypePersonal=prototypeGames&&prototypeGames.games&&prototypeGames.gam
 assert(prototypePersonal&&!/ganz andere frage/i.test(prototypePersonal.description||""),"Prototype launcher still uses stale Personal description");
 
 const sw=read("service-worker.js");
-assert(sw.includes('const CACHE_REVISION="r25"'),"service worker revision is not r25");
+assert(sw.includes('const CACHE_REVISION="r26"'),"service worker revision is not r26");
 const coreMatch=sw.match(/const CORE_URLS=\[([\s\S]*?)\];/);
 assert(coreMatch,"service worker CORE_URLS not found");
 if(coreMatch){

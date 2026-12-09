@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import {createRequire} from "node:module";
 
 const root=process.cwd();
 const read=p=>fs.readFileSync(path.join(root,p),"utf8");
@@ -217,6 +218,7 @@ assert(!readme.includes("\\n"),"README contains literal \\n text");
 assert(["Circa Imposter","Klassisches Imposter","Wer bin ich?","Scharade","Persönlicher Impostor"].every(name=>readme.includes(name)),"README must describe the five-game app");
 const changelog=read("CHANGELOG.md");
 assert(changelog.includes("V74R25")&&changelog.includes("Offline-Cache **r25**"),"V74R25 changelog entry missing");
+assert(changelog.includes("V74R26")&&changelog.includes("Offline-Cache **r26**"),"V74R26 changelog entry missing");
 
 const appStateSource=read("assets/js/app-state.js");
 const launcherSource=read("assets/js/launcher.js");
@@ -295,6 +297,26 @@ const expectedPrototypePwa=read("assets/js/pwa.js")
 assert(prototypePwaSource===expectedPrototypePwa,"prototype PWA logic drifted from production beyond isolated scope");
 assert(prototypeWhoSource===read("assets/js/who-am-i.js").replace('STORAGE_PREFIX="imposterGames.v74.game.whoami."','STORAGE_PREFIX="imposterGames.prototype.game.whoami."'),"prototype WhoAmI logic drifted from production beyond storage namespace");
 assert(prototypeCharadesSource===read("assets/js/charades.js").replace('PREFIX="imposterGames.v74.game.charades."','PREFIX="imposterGames.prototype.game.charades."'),"prototype Scharade logic drifted from production beyond storage namespace");
+const bowlingSource=read("assets/js/bowling.js");
+assert(bowlingSource.includes('PREFIX="imposterGames.v74.game.bowling."')&&!bowlingSource.includes("imposterGames.prototype."),"production Bowling storage namespace mismatch");
+assert(read("experiments/prototype/assets/js/bowling.js")===bowlingSource.replace('PREFIX="imposterGames.v74.game.bowling."','PREFIX="imposterGames.prototype.game.bowling."'),"prototype Bowling logic drifted from production beyond storage namespace");
+assert(sw.includes('versioned("/assets/js/bowling.js")')&&sw.includes('"/games/bowling/"'),"service worker must cache the Bowling counter");
+assert(read("index.html").includes('data-game-card="bowling" href="games/bowling/"'),"launcher Bowling card missing");
+{
+  const Bowling=createRequire(import.meta.url)(path.join(root,"assets/js/bowling.js"));
+  const total=r=>Bowling.analyze(r).total;
+  assert(total(Array(12).fill(10))===300&&Bowling.analyze(Array(12).fill(10)).done,"Bowling perfect game must score 300");
+  assert(total(Array(21).fill(5))===150,"Bowling all-spare game must score 150");
+  assert(total(Array(20).fill(0))===0&&Bowling.analyze(Array(20).fill(0)).done,"Bowling gutter game must score 0");
+  assert(total([10,7,3,9,0,10,0,8,8,2,0,6,10,10,10,8,1])===167,"Bowling reference game must score 167");
+  assert(JSON.stringify(Bowling.analyze([10,3,4]).frames.map(f=>f.cum))==="[17,24]","Bowling strike bonus wrong");
+  assert(Bowling.analyze([10]).frames[0].final===false,"Bowling strike without bonus rolls must stay provisional");
+  assert(!Bowling.canRoll([6],5)&&Bowling.canRoll([6],4),"Bowling must reject more pins than standing");
+  assert(Bowling.pinsStanding(Array(18).fill(0).concat([10]))===10&&Bowling.pinsStanding(Array(18).fill(0).concat([10,4]))===6,"Bowling 10th-frame rack logic wrong");
+  assert(Bowling.analyze(Array(18).fill(0).concat([6,3])).done&&!Bowling.analyze(Array(18).fill(0).concat([6,4])).done,"Bowling 10th-frame extra roll logic wrong");
+  assert(JSON.stringify(Bowling.analyze(Array(18).fill(0).concat([10,4,6])).frames[9].marks)==='["X","4","/"]',"Bowling 10th-frame marks wrong");
+  assert(Bowling.maxPossible([])===300&&Bowling.maxPossible([0,0])===270,"Bowling max-possible score wrong");
+}
 assert(prototypePersonalSource===read("assets/js/personal-impostor.js").replace('PREFIX="imposterGames.v74.game.personal."','PREFIX="imposterGames.prototype.game.personal."'),"prototype Personal logic drifted from production beyond storage namespace");
 
 const prototypeMirrorPairs=[
@@ -312,6 +334,8 @@ const prototypeMirrorPairs=[
   ["experiments/prototype/games/who-am-i/index.html","games/who-am-i/index.html"],
   ["experiments/prototype/games/charades/index.html","games/charades/index.html"],
   ["experiments/prototype/games/personal-impostor/index.html","games/personal-impostor/index.html"],
+  ["experiments/prototype/games/bowling/index.html","games/bowling/index.html"],
+  ["experiments/prototype/assets/css/bowling.css","assets/css/bowling.css"],
   ["experiments/prototype/data/games.json","data/games.json"],
   ["experiments/prototype/data/circa-questions.json","data/circa-questions.json"],
   ["experiments/prototype/data/classic-words.json","data/classic-words.json"],
@@ -330,7 +354,7 @@ for(const obsoletePrototypeFile of [
 ]){
   assert(!fs.existsSync(path.join(root,obsoletePrototypeFile)),"obsolete prototype makeover asset still present: "+obsoletePrototypeFile);
 }
-assert(prototypeSwSource.includes('CACHE_REVISION="r25-baseline"'),"prototype baseline cache revision missing");
+assert(prototypeSwSource.includes('CACHE_REVISION="r26-baseline"'),"prototype baseline cache revision missing");
 assert(!prototypeSwSource.includes("party-makeover")&&!prototypeSwSource.includes("party-launcher-p3"),"prototype service worker still caches discarded makeover assets");
 const prototypeManifest=JSON.parse(read("experiments/prototype/manifest.webmanifest"));
 assert(prototypeManifest.start_url==="/experiments/prototype/"&&prototypeManifest.scope==="/experiments/prototype/","prototype manifest lost isolated scope");
@@ -370,7 +394,7 @@ assert(whoCss.includes(".whoViewerScreen .whoBottomButton{margin-top:auto}"),"R1
 assert(!html["index.html"].includes("--profile-progress:0deg"),"R15 launcher avatar must not carry inline progress paint");
 assert(!launcherSource.includes('byId("headerAvatar").style.setProperty("--profile-progress"'),"R15 launcher must not repaint the header avatar with XP progress");
 assert(!launcherCss.includes("conic-gradient(var(--accent) var(--profile-progress")&&launcherCss.includes("background:#37383d;")&&launcherCss.includes("margin-bottom:10px"),"R15 launcher avatar/hero spacing fix missing");
-assert(sw.includes('const CACHE_REVISION="r25"'),"V74 cache revision mismatch");
+assert(sw.includes('const CACHE_REVISION="r26"'),"V74 cache revision mismatch");
 assert(sw.includes('versioned("/assets/js/launcher-dev.js")'),"service worker launcher DEV cache missing");
 assert(appStateSource.includes("var BACKUP_VERSION=3"),"backup format v3 missing");
 assert(appStateSource.includes('INTEGRITY_DB_NAME="imposterGames.progressIntegrity.v1"'),"R17 progress-integrity IndexedDB namespace missing");

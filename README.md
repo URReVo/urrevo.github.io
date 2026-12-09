@@ -1,6 +1,6 @@
 # 🎭 Imposter Games
 
-**Imposter Games** ist ein lokales Partyspiel mit fünf Spielmodi.
+**Imposter Games** ist ein lokales Partyspiel mit fünf Spielmodi und einem Bowling-Punktezähler.
 
 **Version:** V74  
 **Live-Spiel:** https://urrevo.github.io/
@@ -12,6 +12,7 @@
 - **❓ Wer bin ich?** – jeder Spieler erhält einen eigenen geheimen Begriff
 - **🎬 Scharade** – Begriffe erraten per Bewegungssensor oder Touch
 - **💬 Persönlicher Impostor** – persönliche Fragen beantworten, während der Impostor heimlich eine andere, aber vergleichbare Frage erhält
+- **🎳 Bowling** – Punktezähler für 1–8 Spieler mit Scorecard pro Spieler; Strikes, Spares und Bonuspunkte werden automatisch berechnet
 
 Aktuell enthalten:
 

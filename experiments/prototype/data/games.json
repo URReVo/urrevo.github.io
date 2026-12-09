@@ -41,6 +41,14 @@
       "description": "Alle beantworten persönliche Fragen – der Impostor bekommt heimlich eine andere, aber vergleichbare Frage.",
       "meta": "3–12 Spieler · Antworten & bluffen",
       "path": "games/personal-impostor/"
+    },
+    {
+      "id": "bowling",
+      "title": "Bowling",
+      "icon": "🎳",
+      "description": "Punktezähler fürs Bowling – Strikes, Spares und Bonuspunkte werden automatisch berechnet.",
+      "meta": "1–8 Spieler · Punkte zählen",
+      "path": "games/bowling/"
     }
   ]
 }
